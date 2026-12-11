@@ -1,4 +1,4 @@
-// --- CHECKOUT PAGE LOGIC ---
+// --- CHECKOUT REQUEST PAGE LOGIC ---
 function getCart() {
     return JSON.parse(localStorage.getItem('vividCart')) || [];
 }
@@ -74,7 +74,7 @@ if (clearBagBtn) {
     };
 }
 
-// --- FINAL ORDER SUBMISSION ---
+// --- FINAL REQUEST SUBMISSION (NO PAYMENT PROCESSED) ---
 const finalCheckoutForm = document.getElementById('final-checkout-form');
 if (finalCheckoutForm) {
     finalCheckoutForm.onsubmit = async (e) => {
@@ -82,12 +82,12 @@ if (finalCheckoutForm) {
         const cart = getCart();
 
         if (cart.length === 0) {
-            alert("Your studio bag is empty! Add a commission or print before submitting.");
+            alert("Your studio bag is empty! Add a commission or print before sending your request.");
             return;
         }
 
         const btn = document.getElementById('submit-order-btn');
-        btn.innerText = "Sending Order...";
+        btn.innerText = "Sending Request...";
 
         try {
             const response = await fetch(e.target.action, {
@@ -102,20 +102,20 @@ if (finalCheckoutForm) {
                 document.getElementById('order-form-container').innerHTML = `
                     <div style="text-align: center; padding: 25px 10px;">
                         <h3 style="font-family: 'Cinzel', serif; margin-bottom: 12px; text-shadow: 0 0 12px var(--accent-purple);">
-                            Order Manifested!
+                            Request Manifested!
                         </h3>
                         <p style="font-size: 1rem; color: #cbd5e1;">
-                            Thank you! Your order details have been sent to the studio. Watch your email for your invoice and next steps.
+                            No payment has been charged. I have received your items and preferred payment plan, and I will reach out to your email soon!
                         </p>
-                        <a href="index.html" class="paint-link" style="margin-top: 15px;">Return to Studio</a>
+                        <a href="./" class="paint-link" style="margin-top: 15px;">Return to Studio</a>
                     </div>
                 `;
             } else {
                 btn.innerText = "Error - Try Again";
             }
         } catch (err) {
-            btn.innerText = "Send Order to Studio ✨";
-            alert("Could not send order. Please check your internet connection.");
+            btn.innerText = "Send Request to Artist ✨";
+            alert("Could not send request. Please check your internet connection.");
         }
     };
 }
