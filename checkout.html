@@ -3,30 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Studio Bag & Checkout | Vivid Strokes</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
+    <title>Commission & Print Request | Vivid Strokes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <canvas id="watercolor-canvas"></canvas>
 
     <div class="main-content">
-        <!-- Back Navigation -->
+        <!-- Back Navigation (GitHub Pages Root) -->
         <div class="top-nav checkout-nav">
-            <a href="index.html" class="paint-link back-btn">← Return to Studio</a>
+            <a href="./" class="paint-link back-btn">← Return to Studio</a>
             <a href="portfolio.html" class="paint-link back-btn">Browse Gallery →</a>
         </div>
 
-        <h1>Studio Bag</h1>
-        <p class="sub-header">Review your commissions and prints before sending your order request</p>
+        <h1>Commission Request</h1>
+        <p class="sub-header">No payment is charged now—select your preferred payment plan below and I will email you to confirm</p>
 
         <div class="checkout-layout">
             <!-- Left Side: Bag Items -->
             <div class="glass-card bag-card">
                 <div class="popup-header">
-                    <h4>Your Manifested Items</h4>
+                    <h4>Your Selected Pieces</h4>
                     <button type="button" id="clear-bag-btn" class="clear-btn">Clear Bag</button>
                 </div>
 
@@ -36,41 +36,51 @@
 
                 <div class="bag-summary-footer">
                     <div class="cart-total-row">
-                        <span>Estimated Total:</span>
+                        <span>Estimated Quote:</span>
                         <span id="checkout-total">$0.00</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Right Side: Order Submission Form -->
+            <!-- Right Side: Payment Plan & Request Form -->
             <div class="glass-card order-form-card">
                 <div class="popup-header">
-                    <h4>Complete Order</h4>
+                    <h4>Request & Payment Plan</h4>
                 </div>
 
                 <div id="order-form-container">
-                    <form action="https://formspree.io" method="POST" id="final-checkout-form">
+                    <form action="https://formspree.io/f/xlgpbjyl" method="POST" id="final-checkout-form">
                         <input type="hidden" name="order_details" id="hidden-order-details">
-                        <input type="hidden" name="order_total" id="hidden-order-total">
+                        <input type="hidden" name="estimated_total" id="hidden-order-total">
 
                         <label class="input-label">YOUR NAME</label>
                         <input type="text" name="customer_name" placeholder="Enter your name..." class="glass-input" required>
 
-                        <label class="input-label">YOUR EMAIL (FOR INVOICE & UPDATES)</label>
+                        <label class="input-label">YOUR EMAIL (TO RECEIVE YOUR INVOICE)</label>
                         <input type="email" name="customer_email" placeholder="you@example.com" class="glass-input" required>
 
-                        <label class="input-label">PREFERRED PAYMENT METHOD</label>
-                        <select name="payment_method" class="glass-input">
-                            <option value="PayPal Invoice">PayPal Invoice</option>
+                        <label class="input-label">PREFERRED PAYMENT PLAN</label>
+                        <select name="preferred_payment_plan" class="glass-input" required>
+                            <option value="100% Upfront (Pay in Full before start)">100% Upfront (Pay in Full before start)</option>
+                            <option value="50% Deposit / 50% Upon Completion">50% Deposit / 50% Upon Completion</option>
+                            <option value="3-Part Milestone Plan (Sketch / Lineart / Final)">3-Part Milestone Plan (Sketch / Lineart / Final)</option>
+                            <option value="Pay Upon Final Approval">Pay Upon Final Approval</option>
+                            <option value="Custom Plan (Discuss via Email)">Custom Plan (Discuss via Email)</option>
+                        </select>
+
+                        <label class="input-label">PREFERRED PAYMENT APP</label>
+                        <select name="preferred_payment_app" class="glass-input" required>
+                            <option value="PayPal">PayPal</option>
                             <option value="Venmo">Venmo</option>
                             <option value="Cash App">Cash App</option>
-                            <option value="Discuss via Email">Discuss via Email</option>
+                            <option value="Zelle">Zelle</option>
+                            <option value="Other / Discuss via Email">Other / Discuss via Email</option>
                         </select>
 
                         <label class="input-label">EXTRA NOTES OR REFERENCES</label>
-                        <textarea name="extra_notes" placeholder="Any extra details, shipping info, or links to reference images..." class="glass-input" rows="3"></textarea>
+                        <textarea name="extra_notes" placeholder="Any extra details, deadlines, or links to reference images..." class="glass-input" rows="3"></textarea>
 
-                        <button type="submit" id="submit-order-btn" class="paint-link full-btn">Send Order to Studio ✨</button>
+                        <button type="submit" id="submit-order-btn" class="paint-link full-btn">Send Request to Artist ✨</button>
                     </form>
                 </div>
             </div>
@@ -96,7 +106,7 @@
                 <h4>Artist Inquiry</h4>
                 <span class="close-btn" id="close-inquiry">&times;</span>
             </div>
-            <form action="https://formspree.io" method="POST" id="inquiry-form">
+            <form action="https://formspree.io/f/xlgpbjyl" method="POST" id="inquiry-form">
                 <input type="text" name="name" placeholder="Your Name" class="glass-input" required>
                 <input type="email" name="email" placeholder="Your Email" class="glass-input" required>
                 <textarea name="message" placeholder="Ask a question..." class="glass-input" rows="4" required></textarea>
